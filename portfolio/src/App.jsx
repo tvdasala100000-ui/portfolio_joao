@@ -3,8 +3,11 @@ import Secao from './components/Secao/Secao.jsx'
 import Perfil from './components/Perfil/Perfil.jsx'
 import Card from './components/Card/Card.jsx'
 import Badge from './components/Badge/Badge.jsx'
-import CardProjeto from './components/CardProjeto/CardProjeto.jsx'
+import Formacao from './components/Formacao/Formacao.jsx'
 import Footer from './components/Footer/Footer.jsx'
+import Header from './components/Header/Header.jsx'
+import Icone from './components/Icone/Icone.jsx'
+import ListaProjetos from './components/ListaProjetos/ListaProjetos.jsx'
 import { perfil } from "./data/perfil.js"
 import { projetos } from './data/projetos.js'
 import { coresDasTecnologias } from './data/tecnologias.js'
@@ -13,7 +16,7 @@ function App() {
 
   return (
     <>
-      
+      <Header usuario={perfil.usuario} />
       <main>
         <Hero
           nome={perfil.nome}
@@ -21,14 +24,15 @@ function App() {
           resumo={perfil.resumo}
           cidade={perfil.cidade}
         />
-        <Secao>
-          <p className="etiqueta-secao">01 / sobre</p>
+        <Secao id="sobre">
+          <p className="etiqueta-secao">01 / Projeto</p>
           <h2 className="secao__titulo">Quem sou eu</h2>
           <div className="sobre">
             <Perfil
               nome={perfil.nome}
               cidade={perfil.cidade}
               resumo={perfil.resumo}
+              bio={perfil.bio}
             />
             <Card>
               <h3 className="rotulo">Habilidades</h3>
@@ -44,18 +48,30 @@ function App() {
             </Card>
           </div>
         </Secao>
-        <Secao>
-          <p className="etiqueta-secao">02 / projetos</p>
+        <Secao id="formacao" alternada>
+          <p className="etiqueta-secao">02 / formação</p>
+          <h2 className="secao__titulo">Onde estudei</h2>
+          <Formacao itens={perfil.formacao} />
+        </Secao>
+        <Secao id="projetos">
+          <p className="etiqueta-secao">03 / projetos</p>
           <h2 className="secao__titulo">Projetos</h2>
-          <div className="grade-cartoes">
-            {projetos.map((projeto) => (
-              <CardProjeto
-                key={projeto.id}
-                titulo={projeto.titulo}
-                descricao={projeto.descricao}
-                tecnologias={projeto.tecnologias}
-              />
-            ))}
+          <ListaProjetos projetos={projetos} />
+        </Secao>
+        <Secao id="contato">
+          <div className="chamada">
+            <div className="chamada__texto">
+              <h2>
+                Vamos <span>conversar?</span>
+              </h2>
+              <p>Estou em busca do primeiro estágio. Me mande uma mensagem!</p>
+            </div>
+            <a
+              className="botao botao--primario"
+              href={`mailto:${perfil.email}`}
+            >
+              mandar e-mail <Icone nome="seta" tamanho={18} />
+            </a>
           </div>
         </Secao>
       </main>
