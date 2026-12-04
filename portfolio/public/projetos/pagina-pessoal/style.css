@@ -1,0 +1,14 @@
+:root { font-family: "DM Sans", system-ui, sans-serif; color: #30223f; background: #f8f5ff; }
+* { box-sizing: border-box; }
+body { min-height: 100vh; margin: 0; background: radial-gradient(circle at 75% 20%, #ddd6fe, transparent 25rem), #f8f5ff; }
+.perfil { width: min(680px, calc(100% - 32px)); margin: 0 auto; padding: 40px 0; }
+.voltar { color: #6d28d9; font-weight: 700; text-decoration: none; }
+.cartao { margin-top: 32px; padding: 48px; border: 1px solid rgba(92,67,123,.12); border-radius: 24px; background: rgba(255,255,255,.88); box-shadow: 0 30px 80px -50px rgba(68,43,104,.6); }
+.avatar { display: grid; width: 96px; height: 96px; place-items: center; border-radius: 24px; background: #7c3aed; color: #fff; font-size: 2rem; font-weight: 800; box-shadow: 0 18px 36px -20px #7c3aed; }
+.etiqueta { margin: 28px 0 8px; color: #7c3aed; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+h1 { margin: 0; color: #20152f; font-size: clamp(2.5rem, 10vw, 4.5rem); line-height: 1; }
+.cartao > p:not(.etiqueta) { max-width: 520px; color: #655775; line-height: 1.7; }
+nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+nav a { display: inline-flex; min-height: 48px; align-items: center; padding: 0 20px; border: 1px solid #7c3aed; border-radius: 10px; color: #6d28d9; font-weight: 800; text-decoration: none; }
+nav a:first-child { background: #7c3aed; color: #fff; }
+@media (max-width: 560px) { .cartao { padding: 28px 24px; } }

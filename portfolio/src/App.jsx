@@ -1,4 +1,5 @@
 import Hero from "./components/Hero/Hero.jsx"
+import { useEffect, useState } from 'react'
 import Secao from './components/Secao/Secao.jsx'
 import Perfil from './components/Perfil/Perfil.jsx'
 import Card from './components/Card/Card.jsx'
@@ -13,13 +14,31 @@ import { projetos } from './data/projetos.js'
 import { coresDasTecnologias } from './data/tecnologias.js'
 
 function App() {
+  const [tema, setTema] = useState(() => {
+    const temaSalvo = localStorage.getItem('portfolio-tema')
+    return temaSalvo === 'dark' ? 'dark' : 'light'
+  })
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-tema', tema)
+    localStorage.setItem('portfolio-tema', tema)
+  }, [tema])
+
+  function alternarTema() {
+    setTema((temaAtual) => temaAtual === 'light' ? 'dark' : 'light')
+  }
 
   return (
     <>
-      <Header usuario={perfil.usuario} />
-      <main>
+      <a className="pular-link" href="#conteudo">pular para o conteúdo</a>
+      <Header
+        usuario={perfil.usuario}
+        tema={tema}
+        aoAlternarTema={alternarTema}
+      />
+      <main id="conteudo">
         <Hero
-          nome={perfil.nome}
+          nome={perfil.titulo}
           cargo={perfil.cargo}
           resumo={perfil.resumo}
           cidade={perfil.cidade}
@@ -66,6 +85,12 @@ function App() {
               </h2>
               <p>Estou em busca do primeiro estágio. Me mande uma mensagem!</p>
             </div>
+            <a
+              className="chamada__email"
+              href={`mailto:${perfil.email}`}
+            >
+              {perfil.email}
+            </a>
             <a
               className="botao botao--primario"
               href={`mailto:${perfil.email}`}

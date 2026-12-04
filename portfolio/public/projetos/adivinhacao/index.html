@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jogo da adivinhação</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <a class="voltar" href="/">← Voltar ao portfólio</a>
+      <section class="cartao">
+        <p class="etiqueta">Jogo interativo</p>
+        <h1>Encontre o número</h1>
+        <p>Eu escolhi um número de <strong>1 a 100</strong>. Você consegue descobrir?</p>
+        <form id="jogo">
+          <input id="palpite" type="number" min="1" max="100" required placeholder="Seu palpite" aria-label="Seu palpite" />
+          <button type="submit">Tentar</button>
+        </form>
+        <p id="mensagem" class="mensagem" aria-live="polite">Faça seu primeiro palpite.</p>
+        <button id="reiniciar" class="reiniciar" type="button" hidden>Jogar novamente</button>
+      </section>
+    </main>
+    <script src="./script.js"></script>
+  </body>
+</html>

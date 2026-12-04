@@ -1,11 +1,15 @@
 export const perfil = {
-    nome: "João Pedro",
-    usuario: "João",
-    cargo: "Estudante",
-    cidade: "Cruz das Almas",
-    email: "joaosouzacoorporativooficial.@gmail.com",
-    resumo: "Estou aprendendo etc etc etc",
-    habilidades: ["HTML", "CSS", "JavaScript", "React"],
+    nome: 'João Pedro Souza dos Santos',
+    titulo: 'João Souza',
+    usuario: 'João',
+    cargo: 'Desenvolvedor em formação',
+    cidade: 'Cruz das Almas',
+    email: 'joaosouzaemailoficial@gmail.com',
+    resumo:
+        'Aprendiz de desenvolvimento web, criando páginas modernas e tecnologicas com HTML, CSS, JavaScript e React.',
+    bio:
+        'Sou estudante da Residência em TIC 19 · Juventude Dev e busco minha primeira oportunidade de estágio. Gosto de transformar ideias em interfaces organizadas, acessíveis e fáceis de usar.',
+    habilidades: ['HTML', 'CSS', 'JavaScript', 'React'],
     formacao: [
         {
             id: 1,

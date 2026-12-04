@@ -5,7 +5,13 @@ import Button from '../Button/Button.jsx'
 import Icone from '../Icone/Icone.jsx'
 import { coresDasTecnologias } from '../../data/tecnologias.js'
 
-function CardProjeto({ titulo, descricao, tecnologias = [] }) {
+function CardProjeto({
+  titulo,
+  descricao,
+  tecnologias = [],
+  repositorio,
+  demonstracao,
+}) {
   const [curtidas, setCurtidas] = useState(0)
 
   function curtir() {
@@ -22,7 +28,19 @@ function CardProjeto({ titulo, descricao, tecnologias = [] }) {
         ))}
       </div>
       <div className="cartao__rodape">
-        <Button>Ver projeto</Button>
+        {demonstracao ? (
+          <Button href={demonstracao}>
+            Abrir {titulo}
+          </Button>
+        ) : (
+          <Button
+            href={repositorio}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Abrir código
+          </Button>
+        )}
         <button
           type="button"
           className={curtidas > 0 ? 'curtir curtir--ativo' : 'curtir'}

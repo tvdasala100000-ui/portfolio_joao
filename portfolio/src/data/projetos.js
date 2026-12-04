@@ -6,7 +6,9 @@ export const projetos = [
     detalhes:
       'Uma página de apresentação com foto, texto e links, feita só com HTML semântico e CSS. Foi o meu primeiro projeto publicado.',
     tecnologias: ['HTML', 'CSS'],
-    repositorio: 'https://github.com/seu-usuario/pagina-pessoal',
+    demonstracao: '/projetos/pagina-pessoal/',
+    repositorio:
+      'https://github.com/tvdasala100000-ui/portfolio_joao/tree/main/portfolio/public/projetos/pagina-pessoal',
   },
   {
     id: 2,
@@ -15,7 +17,9 @@ export const projetos = [
     detalhes:
       'Formulário com campos de nome, e-mail e mensagem, usando as classes de validação do Bootstrap e rótulos acessíveis.',
     tecnologias: ['HTML', 'CSS', 'Bootstrap'],
-    repositorio: 'https://github.com/seu-usuario/formulario-contato',
+    demonstracao: '/formulario-contato.html',
+    repositorio:
+      'https://github.com/tvdasala100000-ui/portfolio_joao/tree/main/portfolio/public/projetos/formulario',
   },
   {
     id: 3,
@@ -24,7 +28,9 @@ export const projetos = [
     detalhes:
       'A primeira versão deste portfólio em React: Header, Perfil, Cards e Footer, cada um com uma responsabilidade.',
     tecnologias: ['React', 'Bootstrap'],
-    repositorio: 'https://github.com/seu-usuario/mini-portfolio',
+    demonstracao: '/mini-portfolio.html',
+    repositorio:
+      'https://github.com/tvdasala100000-ui/portfolio_joao/tree/main/portfolio/src',
   },
   {
     id: 4,
@@ -33,7 +39,9 @@ export const projetos = [
     detalhes:
       'O computador sorteia um número e a pessoa tenta acertar, recebendo dicas de "maior" ou "menor". Usei if/else e while.',
     tecnologias: ['Python'],
-    repositorio: 'https://github.com/seu-usuario/jogo-adivinhacao',
+    demonstracao: '/jogo-adivinhacao.html',
+    repositorio:
+      'https://github.com/tvdasala100000-ui/portfolio_joao/tree/main/portfolio/public/projetos/adivinhacao',
   },
   {
     id: 5,
@@ -42,7 +50,9 @@ export const projetos = [
     detalhes:
       'Lista de tarefas que guarda os itens no navegador e permite marcar como feito ou remover, usando eventos e manipulação do DOM.',
     tecnologias: ['HTML', 'CSS', 'JavaScript'],
-    repositorio: 'https://github.com/seu-usuario/lista-de-tarefas',
+    demonstracao: '/lista-tarefas.html',
+    repositorio:
+      'https://github.com/tvdasala100000-ui/portfolio_joao/tree/main/portfolio/public/projetos/lista-tarefas',
   },
   {
     id: 6,
@@ -51,6 +61,8 @@ export const projetos = [
     detalhes:
       'A pessoa informa peso e altura e a página mostra o IMC e a classificação, com mensagens de erro para valores inválidos.',
     tecnologias: ['JavaScript', 'Bootstrap'],
-    repositorio: 'https://github.com/seu-usuario/calculadora-imc',
+    demonstracao: '/calculadora-imc.html',
+    repositorio:
+      'https://github.com/tvdasala100000-ui/portfolio_joao/tree/main/portfolio/public/imc',
   },
 ]

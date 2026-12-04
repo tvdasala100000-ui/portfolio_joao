@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jogo da Adivinhação</title>
+    <style>
+      :root {
+        font-family: "DM Sans", system-ui, sans-serif;
+        color: #30223f;
+        background: #f8f5ff;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        background:
+          radial-gradient(circle at 82% 15%, rgba(196, 181, 253, 0.6), transparent 19rem),
+          linear-gradient(135deg, #fcfbff, #f2ecff);
+      }
+
+      main {
+        width: min(620px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 40px 0;
+      }
+
+      .voltar {
+        color: #6d28d9;
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      .cartao {
+        margin-top: 28px;
+        padding: clamp(28px, 6vw, 48px);
+        border: 1px solid rgba(92, 67, 123, 0.12);
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.88);
+        box-shadow: 0 30px 80px -50px rgba(68, 43, 104, 0.6);
+        text-align: center;
+      }
+
+      .etiqueta {
+        margin: 0 0 10px;
+        color: #7c3aed;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        color: #20152f;
+        font-size: clamp(2.4rem, 8vw, 4rem);
+        line-height: 1;
+      }
+
+      .descricao {
+        margin: 18px auto 28px;
+        color: #655775;
+        line-height: 1.6;
+      }
+
+      form {
+        display: flex;
+        gap: 10px;
+      }
+
+      input {
+        flex: 1;
+        min-width: 0;
+        height: 56px;
+        padding: 0 16px;
+        border: 1px solid rgba(92, 67, 123, 0.18);
+        border-radius: 12px;
+        outline: 0;
+        background: #fcfbff;
+        color: #20152f;
+        font: inherit;
+        font-size: 1.1rem;
+        font-weight: 700;
+      }
+
+      input:focus {
+        border-color: #7c3aed;
+        box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+      }
+
+      button {
+        min-height: 56px;
+        padding: 0 22px;
+        border: 0;
+        border-radius: 12px;
+        background: #7c3aed;
+        color: #fff;
+        font: inherit;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      button:hover { background: #6930d2; }
+
+      .mensagem {
+        min-height: 24px;
+        margin: 18px 0 0;
+        color: #6d28d9;
+        font-weight: 800;
+      }
+
+      .reiniciar {
+        width: 100%;
+        margin-top: 10px;
+        background: #ede8ff;
+        color: #6d28d9;
+      }
+
+      .reiniciar[hidden] { display: none; }
+
+      @media (max-width: 560px) {
+        main { padding-top: 24px; }
+        form { flex-direction: column; }
+        button { width: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="voltar" href="./">← Voltar ao portfólio</a>
+
+      <section class="cartao" aria-labelledby="titulo">
+        <p class="etiqueta">Jogo interativo</p>
+        <h1 id="titulo">Adivinhe o número</h1>
+        <p class="descricao">
+          Escolhi um número entre <strong>1 e 100</strong>. Faça palpites até acertar.
+        </p>
+
+        <form id="form-jogo" novalidate>
+          <input
+            id="palpite"
+            type="number"
+            min="1"
+            max="100"
+            placeholder="Seu palpite"
+            aria-label="Seu palpite"
+            required
+          />
+          <button type="submit">Tentar</button>
+        </form>
+
+        <p id="mensagem" class="mensagem" aria-live="polite">
+          Digite seu primeiro palpite.
+        </p>
+        <button id="reiniciar" class="reiniciar" type="button" hidden>
+          Jogar novamente
+        </button>
+      </section>
+    </main>
+
+    <script>
+      const form = document.querySelector('#form-jogo')
+      const palpiteInput = document.querySelector('#palpite')
+      const mensagem = document.querySelector('#mensagem')
+      const reiniciar = document.querySelector('#reiniciar')
+
+      let numeroSecreto = criarNumero()
+      let tentativas = 0
+
+      function criarNumero() {
+        return Math.floor(Math.random() * 100) + 1
+      }
+
+      form.addEventListener('submit', (evento) => {
+        evento.preventDefault()
+
+        const palpite = Number(palpiteInput.value)
+        if (!palpite || palpite < 1 || palpite > 100) {
+          mensagem.textContent = 'Digite um número entre 1 e 100.'
+          return
+        }
+
+        tentativas += 1
+
+        if (palpite === numeroSecreto) {
+          mensagem.textContent =
+            `Você acertou em ${tentativas} ${tentativas === 1 ? 'tentativa' : 'tentativas'}!`
+          palpiteInput.disabled = true
+          reiniciar.hidden = false
+        } else if (palpite < numeroSecreto) {
+          mensagem.textContent = 'O número secreto é maior.'
+        } else {
+          mensagem.textContent = 'O número secreto é menor.'
+        }
+
+        palpiteInput.select()
+      })
+
+      reiniciar.addEventListener('click', () => {
+        numeroSecreto = criarNumero()
+        tentativas = 0
+        palpiteInput.disabled = false
+        palpiteInput.value = ''
+        reiniciar.hidden = true
+        mensagem.textContent = 'Novo número escolhido. Boa sorte!'
+        palpiteInput.focus()
+      })
+    </script>
+  </body>
+</html>

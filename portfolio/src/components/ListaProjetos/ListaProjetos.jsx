@@ -69,6 +69,8 @@ function ListaProjetos({ projetos }) {
               titulo={projeto.titulo}
               descricao={projeto.descricao}
               tecnologias={projeto.tecnologias}
+              repositorio={projeto.repositorio}
+              demonstracao={projeto.demonstracao}
             />
           ))}
         </div>

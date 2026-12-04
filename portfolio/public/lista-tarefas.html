@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lista de tarefas</title>
+    <style>
+      :root {
+        font-family: "DM Sans", system-ui, sans-serif;
+        color: #30223f;
+        background: #f8f5ff;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        background:
+          radial-gradient(circle at 82% 15%, rgba(196, 181, 253, 0.6), transparent 19rem),
+          linear-gradient(135deg, #fcfbff, #f2ecff);
+      }
+
+      main {
+        width: min(720px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 40px 0;
+      }
+
+      .voltar {
+        color: #6d28d9;
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      .cartao {
+        margin-top: 28px;
+        padding: clamp(24px, 6vw, 48px);
+        border: 1px solid rgba(92, 67, 123, 0.12);
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.88);
+        box-shadow: 0 30px 80px -50px rgba(68, 43, 104, 0.6);
+      }
+
+      .etiqueta {
+        margin: 0 0 10px;
+        color: #7c3aed;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0 0 24px;
+        color: #20152f;
+        font-size: clamp(2.3rem, 8vw, 3.8rem);
+        line-height: 1;
+      }
+
+      #form-tarefa {
+        display: flex;
+        gap: 10px;
+      }
+
+      #nova-tarefa,
+      .editar-input {
+        min-width: 0;
+        height: 52px;
+        border: 1px solid rgba(92, 67, 123, 0.18);
+        border-radius: 10px;
+        outline: 0;
+        background: #fcfbff;
+        color: #20152f;
+        font: inherit;
+      }
+
+      #nova-tarefa {
+        flex: 1;
+        padding: 0 14px;
+      }
+
+      #nova-tarefa:focus,
+      .editar-input:focus {
+        border-color: #7c3aed;
+        box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+      }
+
+      button {
+        min-height: 52px;
+        padding: 0 16px;
+        border: 0;
+        border-radius: 10px;
+        background: #7c3aed;
+        color: #fff;
+        font: inherit;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      button:hover { background: #6930d2; }
+
+      #lista {
+        display: grid;
+        gap: 10px;
+        margin: 20px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .tarefa {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto auto;
+        align-items: center;
+        gap: 10px;
+        min-height: 58px;
+        padding: 8px 10px 8px 14px;
+        border: 1px solid rgba(92, 67, 123, 0.12);
+        border-radius: 12px;
+      }
+
+      .tarefa input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: #7c3aed;
+      }
+
+      .tarefa-texto {
+        overflow-wrap: anywhere;
+        font-weight: 700;
+      }
+
+      .tarefa.concluida .tarefa-texto {
+        color: #817491;
+        text-decoration: line-through;
+      }
+
+      .editar-input {
+        width: 100%;
+        height: 42px;
+        padding: 0 10px;
+      }
+
+      .acao {
+        min-height: 40px;
+        padding: 0 12px;
+        border: 1px solid rgba(92, 67, 123, 0.18);
+        background: #f7f3ff;
+        color: #6d28d9;
+        font-size: 0.8125rem;
+      }
+
+      .remover {
+        background: #fff1f3;
+        color: #be123c;
+        border-color: rgba(190, 18, 60, 0.18);
+      }
+
+      .limpar {
+        width: 100%;
+        margin-top: 16px;
+        background: #ede8ff;
+        color: #6d28d9;
+      }
+
+      .vazio {
+        margin: 20px 0 0;
+        padding: 24px;
+        border: 1px dashed rgba(92, 67, 123, 0.22);
+        border-radius: 12px;
+        color: #817491;
+        text-align: center;
+      }
+
+      @media (max-width: 560px) {
+        main { padding-top: 24px; }
+        #form-tarefa { flex-direction: column; }
+        .tarefa { grid-template-columns: auto minmax(0, 1fr); }
+        .tarefa .acao { width: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="voltar" href="./">← Voltar ao portfólio</a>
+
+      <section class="cartao" aria-labelledby="titulo">
+        <p class="etiqueta">Organize seu dia</p>
+        <h1 id="titulo">Lista de tarefas</h1>
+
+        <form id="form-tarefa">
+          <input
+            id="nova-tarefa"
+            type="text"
+            maxlength="80"
+            placeholder="Digite uma nova tarefa"
+            aria-label="Nova tarefa"
+            required
+          />
+          <button type="submit">Adicionar</button>
+        </form>
+
+        <ul id="lista"></ul>
+        <p id="vazio" class="vazio">Sua lista está vazia.</p>
+        <button id="limpar" class="limpar" type="button" hidden>
+          Limpar tarefas concluídas
+        </button>
+      </section>
+    </main>
+
+    <script>
+      const form = document.querySelector('#form-tarefa')
+      const novaTarefa = document.querySelector('#nova-tarefa')
+      const lista = document.querySelector('#lista')
+      const vazio = document.querySelector('#vazio')
+      const limpar = document.querySelector('#limpar')
+
+      const chave = 'lista-tarefas-portfolio'
+      let tarefas = carregarTarefas()
+
+      function carregarTarefas() {
+        try {
+          return JSON.parse(localStorage.getItem(chave)) || []
+        } catch {
+          return []
+        }
+      }
+
+      function salvar() {
+        localStorage.setItem(chave, JSON.stringify(tarefas))
+      }
+
+      function renderizar() {
+        lista.replaceChildren()
+
+        tarefas.forEach((tarefa, indice) => {
+          const item = document.createElement('li')
+          item.className = tarefa.concluida ? 'tarefa concluida' : 'tarefa'
+
+          const checkbox = document.createElement('input')
+          checkbox.type = 'checkbox'
+          checkbox.checked = tarefa.concluida
+          checkbox.setAttribute('aria-label', `Marcar ${tarefa.texto}`)
+
+          const texto = document.createElement('span')
+          texto.className = 'tarefa-texto'
+          texto.textContent = tarefa.texto
+
+          const editar = document.createElement('button')
+          editar.type = 'button'
+          editar.className = 'acao'
+          editar.textContent = 'Editar'
+
+          const remover = document.createElement('button')
+          remover.type = 'button'
+          remover.className = 'acao remover'
+          remover.textContent = 'Remover'
+
+          checkbox.addEventListener('change', () => {
+            tarefas[indice].concluida = checkbox.checked
+            salvar()
+            renderizar()
+          })
+
+          editar.addEventListener('click', () => {
+            const campo = document.createElement('input')
+            campo.className = 'editar-input'
+            campo.value = tarefa.texto
+            campo.maxLength = 80
+            campo.setAttribute('aria-label', 'Editar tarefa')
+
+            item.replaceChild(campo, texto)
+            campo.focus()
+            campo.select()
+            editar.textContent = 'Salvar'
+
+            function salvarEdicao() {
+              const textoEditado = campo.value.trim()
+              if (textoEditado) {
+                tarefas[indice].texto = textoEditado
+                salvar()
+                renderizar()
+              } else {
+                campo.focus()
+              }
+            }
+
+            editar.onclick = salvarEdicao
+            campo.addEventListener('keydown', (evento) => {
+              if (evento.key === 'Enter') salvarEdicao()
+              if (evento.key === 'Escape') renderizar()
+            })
+          })
+
+          remover.addEventListener('click', () => {
+            tarefas.splice(indice, 1)
+            salvar()
+            renderizar()
+          })
+
+          item.append(checkbox, texto, editar, remover)
+          lista.append(item)
+        })
+
+        vazio.hidden = tarefas.length > 0
+        limpar.hidden = !tarefas.some((tarefa) => tarefa.concluida)
+      }
+
+      form.addEventListener('submit', (evento) => {
+        evento.preventDefault()
+        const texto = novaTarefa.value.trim()
+        if (!texto) return
+
+        tarefas.push({ texto, concluida: false })
+        novaTarefa.value = ''
+        salvar()
+        renderizar()
+      })
+
+      limpar.addEventListener('click', () => {
+        tarefas = tarefas.filter((tarefa) => !tarefa.concluida)
+        salvar()
+        renderizar()
+      })
+
+      renderizar()
+    </script>
+  </body>
+</html>

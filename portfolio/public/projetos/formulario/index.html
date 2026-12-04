@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Formulário de contato</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <a class="voltar" href="/">← Voltar ao portfólio</a>
+      <section class="cartao">
+        <p class="etiqueta">Contato</p>
+        <h1>Vamos conversar?</h1>
+        <p>Envie uma mensagem usando este formulário de demonstração.</p>
+        <form id="formulario">
+          <label>Nome<input id="nome" name="nome" required placeholder="Seu nome" /></label>
+          <label>E-mail<input id="email" name="email" type="email" required placeholder="voce@email.com" /></label>
+          <label>Mensagem<textarea id="mensagem" name="mensagem" required rows="5" placeholder="Como posso ajudar?"></textarea></label>
+          <p id="status" role="status"></p>
+          <button type="submit">Enviar mensagem</button>
+        </form>
+      </section>
+    </main>
+    <script src="./script.js"></script>
+  </body>
+</html>

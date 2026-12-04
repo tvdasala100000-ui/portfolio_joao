@@ -1,8 +1,25 @@
-function Button({ children, variante = 'primario', onClick }) {
+function Button({
+  children,
+  variante = 'primario',
+  onClick,
+  href,
+  target,
+  rel,
+}) {
+  const className = `botao botao--${variante}`
+
+  if (href) {
+    return (
+      <a className={className} href={href} target={target} rel={rel}>
+        {children}
+      </a>
+    )
+  }
+
   return (
     <button
       type="button"
-      className={`botao botao--${variante}`}
+      className={className}
       onClick={onClick}
     >
       {children}
